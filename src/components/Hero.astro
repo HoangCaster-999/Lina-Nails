@@ -1,0 +1,19 @@
+---
+import Img from './Img.astro';
+import { images } from '../data/images';
+---
+<section class="hero" id="top" data-theme="dark">
+  <div class="hero__satin" aria-hidden="true"><Img image={images.satin} sizes="60vw" eager /></div>
+  <p class="hero__word" aria-hidden="true">{[...'LiNA'].map((c) => <b><span>{c}</span></b>)}</p>
+  <div class="hero__nail-shift"><div class="hero__nail"><div class="nail"><Img image={images.hero} sizes="(max-width: 860px) 58vw, 40vw" eager /></div></div></div>
+  <canvas class="hero__ribbon" data-ribbon="hero" aria-hidden="true"></canvas>
+  <p class="hero__script" aria-hidden="true">nails</p>
+  <div class="hero__bottom">
+    <h1 class="hero__claim"><span class="sr">LiNA nails, Nagelstudio in Eschweiler. </span><span class="line" lang="en"><span>Beauty is </span></span><span class="line" lang="en"><span>in the details.</span></span></h1>
+    <div class="hero__copy">
+      <p>Eleganz bis in die Fingerspitzen. Entdecken Sie professionelle Nagelpflege und individuelle Nail Art bei LiNA nails.</p>
+      <div class="hero__cta"><a class="btn" href="#kontakt">Termin anfragen</a><a class="link" href="#preise">Unsere Preise</a></div>
+    </div>
+  </div>
+  <p class="hero__side">Nagelstudio in Eschweiler</p>
+</section>

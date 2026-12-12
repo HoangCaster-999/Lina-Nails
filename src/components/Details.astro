@@ -1,0 +1,14 @@
+---
+import Img from './Img.astro';
+import { images } from '../data/images';
+---
+<section class="details" data-theme="light">
+  <div class="details__stage">
+    <div class="details__media"><Img image={images.detail} /></div>
+    <h2 class="details__title" lang="en">
+      <span class="details__small">Small details.</span>
+      <span class="details__big"><b><span>Big</span></b> <b><span>impact.</span></b></span>
+    </h2>
+    <p class="details__text">Manchmal genügt ein Hauch Glitzer, damit aus gepflegten Nägeln ein Statement wird.</p>
+  </div>
+</section>

@@ -1,0 +1,59 @@
+---
+import '@fontsource-variable/imbue/standard.css';
+import '@fontsource-variable/albert-sans/index.css';
+import '@fontsource/mea-culpa/latin-400.css';
+import '../styles/global.css';
+import displayFont from '@fontsource-variable/imbue/files/imbue-latin-standard-normal.woff2?url';
+import textFont from '@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2?url';
+import '../styles/mobile.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { url } from '../data/url';
+import { site, whatsappUrl } from '../data/site';
+interface Props { title: string; description: string; home?: boolean; noindex?: boolean }
+const { title, description, home = false, noindex = false } = Astro.props;
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : undefined);
+const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const two = (n: number) => String(n).padStart(2, '0') + ':00';
+const schema = {
+  '@context': 'https://schema.org', '@type': 'NailSalon', name: site.name, url: abs(url('/')),
+  telephone: site.phones.map((p) => p.tel), email: site.email,
+  address: { '@type': 'PostalAddress', streetAddress: site.street, postalCode: site.zip, addressLocality: site.city, addressCountry: 'DE' },
+  hasMap: site.maps, sameAs: [site.instagram], currenciesAccepted: 'EUR',
+  openingHoursSpecification: site.hours.filter((h) => h.open !== null).map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days.map((d) => days[d]), opens: two(h.open!), closes: two(h.close!) })),
+};
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {(noindex || import.meta.env.PUBLIC_DEMO) && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#090909" />
+    {Astro.site && <link rel="canonical" href={abs(Astro.url.pathname)} />}
+    <meta property="og:type" content="website" /><meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} /><meta property="og:description" content={description} />
+    <meta property="og:image" content={abs(url('/images/branding/og.jpg')) ?? url('/images/branding/og.jpg')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {[displayFont, textFont].map((f) => <link rel="preload" as="font" type="font/woff2" href={f} crossorigin />)}
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    {home && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body class={home ? 'home' : 'legal-page'}>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+    <svg width="0" height="0" class="defs" aria-hidden="true"><defs><clipPath id="nail" clipPathUnits="objectBoundingBox"><path d="M.5 0C.655 0 .9 .2 .968 .47C1.01 .64 1.01 .72 .985 .81C.945 .94 .77 1 .5 1C.23 1 .055 .94 .015 .81C-.01 .72 -.01 .64 .032 .47C.1 .2 .345 0 .5 0Z" /></clipPath></defs></svg>
+    <Header home={home} />
+    <main id="inhalt"><slot /></main>
+    <Footer home={home} />
+    {home && <a class="sticky-wa" href={whatsappUrl} data-wa target="_blank" rel="noopener"><WhatsAppIcon />Termin per WhatsApp</a>}
+    <script>
+      import '../scripts/ui.js';
+      import '../scripts/motion.js';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+---
+import Img from './Img.astro';
+import { gallery, galleryCategories } from '../data/images';
+const used = galleryCategories.filter((c) => gallery.some((g) => g.category === c));
+const hasStock = gallery.some((g) => g.stock);
+---
+<section class="gallery" id="nail-art" data-theme="light">
+  <div class="gallery__head">
+    <h2>Nail Art</h2>
+    <div class="gallery__intro">
+      <p>Zum Stöbern und Mitbringen: Zeigen Sie uns beim Termin einfach, was Ihnen gefällt.</p>
+      {hasStock && <p class="gallery__note">Symbolbilder zur Inspiration, keine Arbeiten von LiNA nails.</p>}
+    </div>
+  </div>
+  <div class="filters" role="group" aria-label="Galerie filtern">
+    <button type="button" class="filter" data-filter="" aria-pressed="true">Alle</button>
+    {used.map((c) => <button type="button" class="filter" data-filter={c} aria-pressed="false">{c}</button>)}
+    <span class="sr filter-status" aria-live="polite"></span>
+  </div>
+  <ul class="wall">
+    {gallery.map((g, i) => (
+      <li class="piece" data-category={g.category} data-title={g.title} data-slot={i % 5}>
+        <button type="button" aria-label={`${g.title} groß ansehen`}>
+          <span class="piece__frame"><Img image={g} sizes="(max-width: 800px) 92vw, 48vw" /></span>
+          <span class="piece__label"><b>{g.title}</b><i>{g.category}</i></span>
+        </button>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<dialog class="lightbox" id="lightbox" aria-label="Bildansicht">
+  <div class="lightbox__stage"><img class="lightbox__img" alt="" draggable="false" /></div>
+  <div class="lightbox__bar">
+    <p><b class="lightbox__title"></b><span class="lightbox__count"></span></p>
+    <button type="button" class="lightbox__prev" aria-label="Vorheriges Bild">Zurück</button>
+    <button type="button" class="lightbox__next" aria-label="Nächstes Bild">Weiter</button>
+    <button type="button" class="lightbox__close">Schließen</button>
+  </div>
+</dialog>

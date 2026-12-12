@@ -1,0 +1,25 @@
+---
+import Img from './Img.astro';
+import { images } from '../data/images';
+const notes = [
+  ['Ihr Stil', 'French, Babyboomer, Chrome oder ein eigenes Design: Form, Farbe und Finish richten sich nach Ihnen.'],
+  ['Professionelle Pflege', 'Maniküre, Pediküre, Modellage und Auffüllen aus einer Hand.'],
+  ['Blick fürs Detail', 'Eine saubere Kante, ein feiner Strich, ein einzelner Stein. Darauf kommt es an.'],
+  ['Zeit für Sie', 'Lehnen Sie sich zurück. Bei der Pediküre auf Wunsch im Massagestuhl.'],
+];
+---
+<section class="studio" id="studio" data-theme="light">
+  <h2 class="studio__title" lang="en">
+    <span class="studio__line">Your beauty.</span>
+    <span class="studio__line">Your <span class="studio__swatch" aria-hidden="true"></span><span class="studio__swatch" aria-hidden="true"></span><span class="studio__swatch" aria-hidden="true"></span> style.</span>
+    <span class="studio__line">Your moment.</span>
+  </h2>
+  <div class="studio__body">
+    <figure class="studio__photo"><Img image={images.brandMain} sizes="(max-width: 800px) 88vw, 46vw" /></figure>
+    <div class="studio__text">
+      <p class="studio__lead">Natürlich gepflegt oder kunstvoll verziert: Ihre Nägel dürfen so individuell sein wie Sie.</p>
+      <dl>{notes.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    </div>
+    <div class="studio__detail"><div class="nail"><Img image={images.brandDetail} sizes="(max-width: 800px) 40vw, 18vw" /></div></div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+import Img from './Img.astro';
+import { images } from '../data/images';
+import { site } from '../data/site';
+const from = 9, to = 19, pct = (h: number) => ((h - from) / (to - from)) * 100;
+---
+<section class="place" data-theme="light">
+  <div class="place__photo"><Img image={images.location} sizes="(max-width: 860px) 100vw, 52vw" /></div>
+  <div class="place__info">
+    <h2>{site.street}<span>{site.zip} {site.city}</span></h2>
+    <a class="btn btn--dark" href={site.maps} target="_blank" rel="noopener">Route planen</a>
+    <div class="hours">
+      <h3>Öffnungszeiten</h3>
+      {site.hours.map((h) => (
+        <div class="hours__row" data-days={h.days.join(',')}>
+          <p><b>{h.label}</b><span>{h.text}</span></p>
+          <div class="hours__bar" aria-hidden="true">{h.open !== null && <i style={`left:${pct(h.open)}%;right:${100 - pct(h.close!)}%`}></i>}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

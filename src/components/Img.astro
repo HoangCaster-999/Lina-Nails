@@ -1,0 +1,15 @@
+---
+import type { SiteImage } from '../data/images';
+import dims from '../data/image-sizes.json';
+import { url } from '../data/url';
+interface Props { image: SiteImage; sizes?: string; eager?: boolean; class?: string }
+const { image, sizes = '100vw', eager = false, class: cls } = Astro.props;
+const [w, h] = (dims as Record<string, number[]>)[image.src] ?? [image.w, image.h];
+const base = url(`/images/${image.src}`);
+---
+<img
+  src={`${base}.webp`} srcset={`${base}-800.webp 800w, ${w! > 1200 ? `${base}-1200.webp 1200w, ` : ''}${base}.webp ${w}w`} sizes={sizes}
+  width={w} height={h} alt={image.alt} class={cls}
+  loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined}
+  style={image.focus && `object-position:${image.focus}`}
+/>

@@ -1,0 +1,44 @@
+---
+import Img from './Img.astro';
+import { images, type ImageKey } from '../data/images';
+import { priceList } from '../data/prices';
+---
+<section class="prices" id="preise" data-theme="dark">
+  <div class="prices__head">
+    <h2>Die Preisliste</h2>
+    <p>Tippen Sie Leistungen an, um sie für Ihre Terminanfrage vorzumerken.</p>
+  </div>
+  <div class="prices__grid">
+    <div class="prices__nav">
+      <div class="menu-nails" aria-hidden="true">
+        {priceList.map((c) => <button type="button" tabindex="-1" class="menu-nail"><span class="nail"><Img image={images[c.image as ImageKey]} sizes="(max-width: 800px) 30vw, 16vw" /></span></button>)}
+      </div>
+      <div class="menu-tabs" role="tablist" aria-label="Kategorien der Preisliste">
+        {priceList.map((c, i) => <button type="button" role="tab" class="menu-tab" id={`tab-${c.id}`} aria-controls={`panel-${c.id}`} aria-selected={i === 0 ? 'true' : 'false'}><span>{c.title}</span></button>)}
+      </div>
+    </div>
+    <div class="menu-panels">
+      {priceList.map((c, i) => (
+        <div class={`menu-panel ${i === 0 ? 'is-active' : ''} ${c.services.length < 5 ? 'is-large' : ''}`} role="tabpanel" id={`panel-${c.id}`} aria-labelledby={`tab-${c.id}`}>
+          <h3 class="menu-panel__title">{c.title}</h3>
+          <ul>
+            {c.services.map((s, n) => (
+              <li class={s.gap ? 'has-gap' : ''} style={`--n:${n}`}>
+                <button type="button" class="service" aria-pressed="false" data-cat={c.title} data-name={s.name} data-price={s.price}>
+                  <span class="service__nail" aria-hidden="true"></span>
+                  <span class="service__name">{s.name.replaceAll(' / ', ' / ')}{s.note && <small>{s.note}</small>}</span>
+                  <span class={`service__price ${/\d/.test(s.price) ? '' : 'is-text'}`}>{s.price}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="pickbar" inert>
+    <p class="pickbar__count" aria-live="polite"></p>
+    <button type="button" class="pickbar__clear link">Auswahl löschen</button>
+    <a href="#kontakt" class="btn">Weiter zur Anfrage</a>
+  </div>
+</section>

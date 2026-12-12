@@ -1,0 +1,27 @@
+---
+import Wordmark from './Wordmark.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { url } from '../data/url';
+import { nav, site, whatsappUrl } from '../data/site';
+const { home = true } = Astro.props;
+const p = home ? '' : url('/');
+---
+<header class="header" data-on="dark">
+  <a href={home ? '#top' : url('/')} class="header__brand" aria-label="LiNA nails, zum Seitenanfang"><Wordmark /></a>
+  <nav class="header__nav" aria-label="Hauptnavigation">
+    {nav.map((n) => <a href={`${p}#${n.id}`} data-section={n.id}><span class="tick" aria-hidden="true"></span>{n.label}</a>)}
+  </nav>
+  <a class="header__cta" href={`${p}#kontakt`}>Termin</a>
+  <button class="header__burger" type="button" aria-haspopup="dialog" aria-controls="menu">Menü</button>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menü">
+  <div class="menu__top"><Wordmark /><button class="menu__close" type="button">Schließen</button></div>
+  <nav class="menu__hand" aria-label="Mobile Navigation">
+    {nav.map((n, i) => <a href={`${p}#${n.id}`} data-section={n.id} style={`--i:${i}`}><span>{n.label}</span></a>)}
+  </nav>
+  <div class="menu__foot">
+    <a href={whatsappUrl} data-wa target="_blank" rel="noopener"><WhatsAppIcon /> WhatsApp</a>
+    <a href={`tel:${site.phones[0].tel}`}>{site.phones[0].label}</a>
+  </div>
+</dialog>
