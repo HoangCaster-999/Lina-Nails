@@ -86,7 +86,7 @@
   .lightbox__img { max-height: calc(100dvh - 160px); }
 
   /* Small details */
-  .details__media::after { background: linear-gradient(0deg, #7d3543cc, #7d354399 50%, #6b2a3800 78%); }
+  .details__media::after { background: linear-gradient(0deg, #3a2415cc, #3a241599 50%, #6b2a3800 78%); }
   .details__big { display: block; font-size: 41vw; bottom: 166px; left: calc(var(--edge) - 4px); line-height: .76; }
   .details__big b { display: block; padding-bottom: .16em; }
   .details__small { width: auto; right: auto; left: var(--edge); top: auto; bottom: calc(166px + 73vw); font-size: 18px; }
@@ -124,15 +124,16 @@
   .hours h3 { font-size: 36px; }
 
   /* Fuß */
-  .footer { padding: 56px var(--edge) calc(22px + env(safe-area-inset-bottom)); }
+  .emblem { width: 52px; height: 52px; }
+  .footer { display: block; padding: 56px var(--edge) calc(22px + env(safe-area-inset-bottom)); }
   .footer__cols { grid-template-columns: 1.25fr 1fr; gap: 34px 14px; }
   .footer__cols a { padding: 8px 0; }
-  .footer__word { font-size: 53vw; margin-top: 48px; }
-  .footer__legal { flex-wrap: wrap; gap: 4px 26px; }
+  .footer__logo { width: 62vw; max-width: 300px; margin: 0 auto 44px; }
+  .footer__legal { margin-top: 40px; flex-wrap: wrap; gap: 4px 26px; }
   .footer__legal span { width: 100%; }
 
   /* Schwebender WhatsApp-Knopf */
-  .sticky-wa { position: fixed; z-index: 40; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 9px; height: 52px; padding: 0 30px 0 18px; background: var(--ink); color: var(--ivory); border-radius: 5px 52px 52px 5px / 5px 26px 26px 5px; font-weight: 600; transform: translateY(140%); visibility: hidden; transition: transform .6s var(--out), visibility .6s; }
+  .sticky-wa { position: fixed; z-index: 40; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 9px; height: 52px; padding: 0 30px 0 18px; background: var(--ink); color: var(--champagne); border: 1px solid var(--gold); border-radius: 5px 52px 52px 5px / 5px 26px 26px 5px; font-weight: 600; transform: translateY(140%); visibility: hidden; transition: transform .6s var(--out), visibility .6s; }
   .sticky-wa.is-on { transform: none; visibility: visible; }
 
   .legal { margin-left: 0; }

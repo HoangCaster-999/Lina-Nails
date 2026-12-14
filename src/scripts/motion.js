@@ -64,7 +64,7 @@ function details() {
   gsap.set('.details__big span', { yPercent: 130, autoAlpha: 0 });
   gsap.timeline({ scrollTrigger: { trigger: '.details', start: 'top top', end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true, onRefresh: paint } })
     .to(st, { p: 1, duration: 0.62, ease: 'none', onUpdate: paint }, 0.04)
-    .fromTo('.details__small', { color: '#38211F' }, { color: '#FFFAF6', duration: 0.12 }, 0.36)
+    .fromTo('.details__small', { color: '#1B1613' }, { color: '#FFFAF6', duration: 0.12 }, 0.36)
     .fromTo('.details__big span', { yPercent: 130, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.3, stagger: 0.07, ease: 'power3.out', immediateRender: false }, 0.54)
     .fromTo('.details__text', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12 }, 0.82)
     .to({}, { duration: 0.06 });
@@ -81,7 +81,7 @@ function rest() {
   gsap.fromTo('.booking__photo img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.booking', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.fromTo('.place__photo img', { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.place', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.fromTo('.hours__bar i', { scaleX: 0 }, { scaleX: 1, duration: 1.2, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: '.hours', start: 'top 85%' } });
-  gsap.fromTo('.footer__word span', { yPercent: 100 }, { yPercent: 0, duration: 1.3, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '.footer', start: 'top 70%' } });
+  gsap.fromTo('.footer__logo', { autoAlpha: 0, scale: 0.86, rotate: -8 }, { autoAlpha: 1, scale: 1, rotate: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.footer', start: 'top 75%' } });
 }
 
 if ($('.hero')) {

@@ -1,4 +1,4 @@
 ---
-const { class: cls = '' } = Astro.props;
+import { url } from '../data/url';
 ---
-<span class={`wordmark ${cls}`}><b>LiNA</b><i>nails</i></span>
+<img class="emblem" src={url('/images/branding/logo-180.webp')} width="180" height="180" alt="LiNA nails" />

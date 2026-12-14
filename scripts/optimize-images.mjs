@@ -25,4 +25,9 @@ for (const entry of await readdir(IN, { recursive: true, withFileTypes: true }))
   sizes[key] = [big.width, big.height];
   console.log(key, big.width + '×' + big.height, Math.round(big.size / 1024) + ' kB');
 }
+// Kundenlogo: rundes Emblem freigestellt (schwarze Ecken des Originals transparent)
+const D = 1053;
+const circle = Buffer.from(`<svg width="${D}" height="${D}"><circle cx="${D / 2}" cy="${D / 2}" r="${D / 2 - 1}"/></svg>`);
+const emblem = await sharp('kundenmaterial/logo-original.jpg').extract({ left: 6, top: 4, width: D, height: D }).composite([{ input: circle, blend: 'dest-in' }]).png().toBuffer();
+for (const w of [180, 800]) await sharp(emblem).resize(w).webp({ quality: 88 }).toFile(`${OUT}/branding/logo-${w}.webp`);
 await writeFile('src/data/image-sizes.json', JSON.stringify(sizes, null, 2) + '\n');

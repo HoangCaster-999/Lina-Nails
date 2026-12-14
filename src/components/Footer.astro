@@ -5,12 +5,12 @@ const { home = true } = Astro.props;
 const p = home ? '' : url('/');
 ---
 <footer class="footer" data-theme="light">
+  <img class="footer__logo" src={url('/images/branding/logo-800.webp')} width="800" height="800" alt="Logo von LiNA nails" loading="lazy" />
   <div class="footer__cols">
     <address>{site.name}<br />{site.street}<br />{site.zip} {site.city}<br /><a href={site.maps} target="_blank" rel="noopener">Route planen</a></address>
     <div>{site.hours.map((h) => <p>{h.label}<br />{h.text}</p>)}</div>
     <div>{site.phones.map((t) => <a href={`tel:${t.tel}`}>{t.label}</a>)}<a href={`mailto:${site.email}`}>{site.email}</a><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></div>
     <nav aria-label="Fußnavigation">{nav.map((n) => <a href={`${p}#${n.id}`}>{n.label}</a>)}</nav>
   </div>
-  <p class="footer__word" aria-label="LiNA nails">{[...'LiNA'].map((c) => <b aria-hidden="true"><span>{c}</span></b>)}<i aria-hidden="true">nails</i></p>
   <div class="footer__legal"><span>Copyright © 2026 Hoangcaster</span><a href={url('/impressum/')}>Impressum</a><a href={url('/datenschutz/')}>Datenschutz</a></div>
 </footer>
