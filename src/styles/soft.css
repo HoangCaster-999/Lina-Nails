@@ -1,0 +1,38 @@
+/* ============================================================
+   WEICHE FORMEN – Rundungen aller Fotos und Farbflächen an einer Stelle.
+   Abgeleitet von der Nagelform: eine große, auslaufende Kurve, dazu kleine Ecken.
+   Fotos, die am Bildschirmrand anliegen, bleiben dort gerade.
+   ============================================================ */
+:root { --r: clamp(26px, 3vw, 52px); --curve: 17vw; --sheet: clamp(36px, 5vw, 88px); }
+
+/* Einzelne Fotos */
+.studio__photo { border-radius: 0 var(--curve) var(--r) 0; }
+.insta__silk { border-radius: 0 var(--r) var(--curve) 0; }
+.place__photo { top: 5vw; bottom: 5vw; border-radius: 0 var(--curve) var(--r) 0; }
+
+/* Galerie: jede Position hat ihre eigene Kurve */
+.piece__frame { border-radius: var(--r); }
+.piece[data-slot="0"] .piece__frame { border-radius: var(--r) var(--r) var(--curve) var(--r); }
+.piece[data-slot="1"] .piece__frame { border-radius: 50vw 50vw var(--r) var(--r); }
+.piece[data-slot="3"] .piece__frame { border-radius: var(--curve) var(--r) var(--r) var(--r); }
+.piece[data-slot="4"] .piece__frame { border-radius: var(--curve) 0 0 var(--r); }
+.piece[data-slot="4"] .piece__label { padding-left: var(--r); }
+.lightbox__img { border-radius: clamp(20px, 2vw, 32px); }
+
+/* Farbflächen legen sich weich auf den hellen Grund */
+.prices, .booking { border-radius: var(--sheet); }
+.footer { border-radius: var(--sheet) var(--sheet) 0 0; }
+.details { background: none; }
+.details__stage { background: var(--petal); border-radius: var(--sheet); }
+
+/* Karten */
+.composer { border-radius: 28px 28px 28px 56px; }
+.insta__qr { border-radius: 24px; }
+
+@media (max-width: 860px) {
+  :root { --r: 26px; --curve: 30vw; --sheet: 36px; }
+  .place__photo { top: auto; bottom: auto; margin-top: 28px; }
+  .piece[data-slot="0"] .piece__frame { border-radius: 0 var(--r) var(--curve) 0; }
+  .piece[data-slot="4"] .piece__frame { border-radius: var(--curve) 0 0 var(--curve); }
+  .piece[data-slot="4"] .piece__label { padding-left: var(--edge); }
+}

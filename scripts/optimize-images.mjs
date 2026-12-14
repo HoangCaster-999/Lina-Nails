@@ -8,7 +8,7 @@ const IN = 'bilder-original', OUT = 'public/images', sizes = {};
 const LARGE = { 'decorative/heller-satin': 2000, 'beauty/chrome-auf-satin': 2200 };
 const QUALITY = { 'gallery/handdesign-gold': 60, 'gallery/ombre-blueten': 62, 'hero/perlmutt-goldperlen': 74, 'beauty/pastell-portrait': 72 };
 // Leichte Aufhellung, damit alle Fotos zum hellen Auftritt passen: [Helligkeit, Sättigung]
-const TONE = { 'hero/perlmutt-goldperlen': [1.1, 1.08], 'beauty/chrome-auf-satin': [1.32, 1.05], 'gallery/french-rose': [1.1, 1.08], 'services/pflege-nude': [1.06, 1], 'gallery/french-gaensebluemchen': [1.06, 1.1] };
+const TONE = { 'beauty/nude-goldperlen': [1.08, 1.05], 'hero/perlmutt-goldperlen': [1.1, 1.08], 'beauty/chrome-auf-satin': [1.32, 1.05], 'gallery/french-rose': [1.1, 1.08], 'services/pflege-nude': [1.06, 1], 'gallery/french-gaensebluemchen': [1.06, 1.1] };
 
 for (const entry of await readdir(IN, { recursive: true, withFileTypes: true })) {
   if (!entry.isFile() || !/\.(jpe?g|png|webp)$/i.test(entry.name)) continue;

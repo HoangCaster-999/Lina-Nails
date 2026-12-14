@@ -46,7 +46,7 @@ export const images = {
   booking: { src: 'beauty/pastell-portrait', alt: 'Junge Frau mit bunten Pastellnägeln und pinkem Lidschatten', focus: '50% 30%', stock: { id: 6774877 } },
 
   // ORT & ÖFFNUNGSZEITEN
-  location: { src: 'beauty/rosa-fingerspitzen', alt: 'Fingerspitzen mit roséfarbenen Nägeln vor pinkem Hintergrund', focus: '50% 28%', stock: { id: 1604902396830, at: 'Unsplash' } },
+  location: { src: 'beauty/nude-goldperlen', alt: 'Hand mit nudefarbener Maniküre an einer weißen Blüte mit Perlen und Goldverzierung', focus: '50% 28%', stock: { id: 34941688, by: 'elena_ sher' } },
 } satisfies Record<string, SiteImage>;
 
 export type ImageKey = keyof typeof images;

@@ -282,7 +282,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 300; line-height: .88; le
 .place__photo img { width: 100%; height: 112%; object-fit: cover; }
 .place__info { position: relative; width: 43vw; padding: 7vw var(--edge) 7vw 0; }
 .place h2 { font-size: 7.4vw; font-weight: 200; letter-spacing: -.025em; white-space: nowrap; }
-.place h2 span { display: block; font-size: .5em; letter-spacing: -.01em; margin: .2em 0 .7em; }
+.place h2 span { display: block; font-size: .5em; letter-spacing: -.01em; margin: .52em 0 .7em; }
 .hours { margin-top: 4.5vw; }
 .hours h3 { font-size: clamp(28px, 2.3vw, 40px); margin-bottom: 14px; }
 .hours__row { padding: 12px 0; }
