@@ -49,9 +49,10 @@ function studio() {
 
 function details() {
   const stage = $('.details__stage'), media = $('.details__media'), img = $('img', media);
-  const FX = 0.385, FY = 0.36; // Position des Glitzernagels im Foto (0–1); bei neuem Foto anpassen
+  const FX = 0.492, FY = 0.585; // Position des Rosé-Chrome-Nagels im Foto (0–1); bei neuem Foto anpassen
   const st = { p: 0 };
   const paint = () => {
+    media.style.setProperty('--shade', Math.max(0, (st.p - 0.55) / 0.45)); // Abdunklung erst, wenn der Text kommt
     const W = stage.clientWidth, H = stage.clientHeight;
     const iw = +img.getAttribute('width'), ih = +img.getAttribute('height'), k = Math.max(W / iw, H / ih);
     const py = parseFloat(getComputedStyle(img).objectPosition.split(' ')[1]) / 100;
@@ -63,7 +64,7 @@ function details() {
   gsap.set('.details__big span', { yPercent: 130, autoAlpha: 0 });
   gsap.timeline({ scrollTrigger: { trigger: '.details', start: 'top top', end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true, onRefresh: paint } })
     .to(st, { p: 1, duration: 0.62, ease: 'none', onUpdate: paint }, 0.04)
-    .fromTo('.details__small', { color: '#171717' }, { color: '#F7F3EA', duration: 0.12 }, 0.36)
+    .fromTo('.details__small', { color: '#38211F' }, { color: '#FFFAF6', duration: 0.12 }, 0.36)
     .fromTo('.details__big span', { yPercent: 130, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.3, stagger: 0.07, ease: 'power3.out', immediateRender: false }, 0.54)
     .fromTo('.details__text', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12 }, 0.82)
     .to({}, { duration: 0.06 });

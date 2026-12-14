@@ -1,7 +1,7 @@
 /**
  * BILDER – zentrale Bildverwaltung.
  *
- * !! ALLE FOTOS AUSSER DEM QR-CODE SIND TEMPORÄRE STOCKFOTOS (Pexels-Lizenz) !!
+ * !! ALLE FOTOS AUSSER DEM QR-CODE SIND TEMPORÄRE STOCKFOTOS (Pexels-/Unsplash-Lizenz) !!
  * Sie zeigen KEINE Arbeiten von LiNA nails und werden durch echte Studiofotos ersetzt.
  *
  * Foto austauschen:
@@ -15,38 +15,38 @@ export interface SiteImage {
   alt: string;
   w?: number; h?: number; // sonst automatisch aus image-sizes.json
   focus?: string;   // CSS object-position
-  stock?: { id: number; by?: string };   // temporäres Stockfoto: https://www.pexels.com/photo/<id>/
+  stock?: { id: number; by?: string; at?: 'Unsplash' };   // temporäres Stockfoto: pexels.com/photo/<id>/ bzw. images.unsplash.com/photo-<id>-…
 }
 
 export const images = {
-  // HERO – hochformatig auf die Nagelform zugeschnitten (Seitenverhältnis ca. 0,53)
-  hero: { src: 'hero/nude-manikuere-goldperlen', alt: 'Hand mit nudefarbener Maniküre an einer cremeweißen Blüte mit Goldperlen', focus: '50% 50%', stock: { id: 34941688, by: 'elena_ sher' } },
-  satin: { src: 'decorative/schwarzer-satin', alt: '', stock: { id: 7676886, by: 'Mikhail Nilov' } },
+  // HERO – hochformatig, wird auf die Nagelform zugeschnitten (Seitenverhältnis ca. 0,53)
+  hero: { src: 'hero/perlmutt-goldperlen', alt: 'Mandelnägel in Rosé-Perlmutt mit kleinen Goldperlen, dazu ein Eukalyptuszweig', focus: '70% 50%', stock: { id: 1769687209448, at: 'Unsplash' } },
+  satin: { src: 'decorative/heller-satin', alt: '', stock: { id: 7717488, by: 'Marina Leonova' } },
 
   // STUDIO
-  brandMain: { src: 'beauty/manikuere-lackieren', alt: 'Klarlack wird mit einem feinen Pinsel auf einen Fingernagel aufgetragen', focus: '45% 60%', stock: { id: 16041437 } },
-  brandDetail: { src: 'beauty/goldring-weisse-naegel', alt: 'Hand mit weißen Nägeln hält einen goldenen Ring', focus: '45% 60%', stock: { id: 6262842 } },
+  brandMain: { src: 'beauty/gel-pinsel', alt: 'Gel wird mit einem feinen Pinsel auf den Nagel aufgetragen', focus: '50% 42%', stock: { id: 22668324, by: 'Kerim Eveyik' } },
+  brandDetail: { src: 'gallery/french-rose', alt: 'Roséfarbene French-Mandelnägel vor weißem Stoff', focus: '46% 30%', stock: { id: 1612887390768, at: 'Unsplash' } },
 
   // PREISE
-  serviceCare: { src: 'services/pedikuere-fussbad', alt: 'Fußbad mit Blütenblättern in einer Messingschale', focus: '45% 85%', stock: { id: 15949785 } },
-  serviceModel: { src: 'services/modellage-french-ring', alt: 'Modellierte Nägel mit French-Spitzen vor dunklem Hintergrund', focus: '48% 62%', stock: { id: 34997566, by: 'Salim Da' } },
-  serviceRefill: { src: 'services/auffuellen-feinarbeit', alt: 'Feinarbeit am Nagel mit schwarzen Handschuhen', focus: '45% 60%', stock: { id: 3997391, by: 'cottonbro studio' } },
-  serviceArt: { src: 'services/nails-art-gold', alt: 'Nägel mit goldenen Verzierungen', focus: '62% 45%', stock: { id: 36207029, by: 'Shantanu Kumar' } },
+  serviceCare: { src: 'services/pflege-nude', alt: 'Gepflegte Nägel in natürlichem Nude', focus: '50% 70%', stock: { id: 1610992015762, at: 'Unsplash' } },
+  serviceModel: { src: 'gallery/ombre-blueten', alt: 'Modellierte Nägel mit Verlauf von Rosé zu Weiß', focus: '50% 78%', stock: { id: 17471377 } },
+  serviceRefill: { src: 'gallery/glitzer-flieder', alt: 'Nägel in Flieder, Weiß und Glitzer', focus: '46% 50%', stock: { id: 1607779097040, at: 'Unsplash' } },
+  serviceArt: { src: 'beauty/chrome-auf-satin', alt: 'Nägel mit Rosé-Chrome und 3D-Design', focus: '46% 70%', stock: { id: 1777287216954, at: 'Unsplash' } },
 
   // SMALL DETAILS
-  detail: { src: 'beauty/glitzer-licht-schatten', alt: 'Glitzernägel im Spiel von Licht und Schatten', stock: { id: 17280274 } },
+  detail: { src: 'beauty/chrome-auf-satin', alt: 'Lange Nägel in Rosé-Chrome und Silber mit 3D-Design auf hellem Satin', stock: { id: 1777287216954, at: 'Unsplash' } },
 
   // INSTAGRAM
-  instaSilk: { src: 'beauty/hand-auf-seide', alt: 'Hand mit heller Maniküre auf silbrigem Seidenstoff', focus: '60% 50%', stock: { id: 5525056 } },
-  instaDark: { src: 'beauty/hand-im-dunkeln', alt: 'Hand mit verzierten Nägeln und Ring vor Schwarz', focus: '55% 56%', stock: { id: 35032005, by: 'Salim Da' } },
+  instaSilk: { src: 'beauty/line-art-satin', alt: 'Hand mit Line-Art-Nägeln auf apricotfarbenem Satin', focus: '50% 40%', stock: { id: 7664093 } },
+  instaNail: { src: 'hero/perlmutt-goldperlen', alt: 'Nahaufnahme von Perlmutt-Nägeln mit Goldperlen', focus: '50% 72%', stock: { id: 1769687209448, at: 'Unsplash' } },
   // Original-QR-Code des Kunden: nur beschnitten, nicht bearbeitet.
   qr: { src: 'branding/instagram-qr-linanails', alt: 'Instagram-QR-Code von @LINANAILS_ESCHWEILER', w: 640, h: 640 },
 
   // TERMIN
-  booking: { src: 'beauty/portrait-mandelnaegel', alt: 'Frau mit langen, hellen Mandelnägeln am Kinn', focus: '50% 30%', stock: { id: 15920361 } },
+  booking: { src: 'beauty/pastell-portrait', alt: 'Junge Frau mit bunten Pastellnägeln und pinkem Lidschatten', focus: '50% 30%', stock: { id: 6774877 } },
 
   // ORT & ÖFFNUNGSZEITEN
-  location: { src: 'beauty/haende-goldschmuck', alt: 'Hände mit nudefarbener Maniküre und feinem Goldschmuck auf cremefarbenem Stoff', focus: '48% 50%', stock: { id: 18706407, by: 'Önder Ceneviz' } },
+  location: { src: 'beauty/rosa-fingerspitzen', alt: 'Fingerspitzen mit roséfarbenen Nägeln vor pinkem Hintergrund', focus: '50% 28%', stock: { id: 1604902396830, at: 'Unsplash' } },
 } satisfies Record<string, SiteImage>;
 
 export type ImageKey = keyof typeof images;
@@ -56,14 +56,14 @@ export const galleryCategories = ['French', 'Babyboomer', 'Ombre', 'Glitzer', 'C
 export interface GalleryImage extends SiteImage { category: (typeof galleryCategories)[number]; title: string }
 
 export const gallery: GalleryImage[] = [
-  { src: 'gallery/french-dunkel', title: 'French, klar gezogen', category: 'French', alt: 'French-Nägel mit weißen Spitzen und Goldring vor dunklem Hintergrund', focus: '50% 48%', stock: { id: 34997574, by: 'Salim Da' } },
-  { src: 'gallery/klassisch-rose', title: 'Rosé auf Mandel', category: 'Klassisch', alt: 'Mandelförmige Nägel in glänzendem Rosé', focus: '45% 55%', stock: { id: 41062012, by: 'Casa Rio Beauty Salon' } },
-  { src: 'gallery/klassisch-rot', title: 'Das klassische Rot', category: 'Klassisch', alt: 'Hochglänzend rot lackierte Mandelnägel im Sonnenlicht', focus: '55% 50%', stock: { id: 17010955 } },
-  { src: 'gallery/klassisch-milchweiss', title: 'Milchweiß', category: 'Klassisch', alt: 'Milchweiße, kurz modellierte Nägel', focus: '50% 60%', stock: { id: 12653042 } },
+  { src: 'gallery/ombre-blueten', title: 'Ombré mit Blüten', category: 'Ombre', alt: 'Nägel im Verlauf von Rosé zu Weiß mit feinen weißen Blüten', focus: '50% 35%', stock: { id: 17471377 } },
+  { src: 'gallery/handdesign-gold', title: 'Goldlinien', category: 'Hand-Design', alt: 'Spitze Nägel mit goldenen Linien und Ornamenten', focus: '30% 40%', stock: { id: 41062009, by: 'Casa Rio Beauty Salon' } },
+  { src: 'gallery/french-rot', title: 'Roter French', category: 'French', alt: 'French-Nägel mit roten Spitzen und kleiner Schleife vor Lichtern', focus: '60% 80%', stock: { id: 15655125 } },
+  { src: 'gallery/french-rose', title: 'Rosé French', category: 'French', alt: 'Roséfarbene Mandelnägel mit feiner weißer Spitze', focus: '45% 30%', stock: { id: 1612887390768, at: 'Unsplash' } },
+  { src: 'gallery/glitzer-flieder', title: 'Flieder und Glitzer', category: 'Glitzer', alt: 'Nägel in Flieder, Weiß und Silberglitzer auf weißem Strick', focus: '45% 55%', stock: { id: 1607779097040, at: 'Unsplash' } },
+  { src: 'gallery/klassisch-rot-lang', title: 'Kirschrot', category: 'Klassisch', alt: 'Lange, kirschrote Mandelnägel vor hellem Hintergrund', focus: '50% 20%', stock: { id: 17010956, by: 'Andrea Mosti' } },
+  { src: 'gallery/french-gaensebluemchen', title: 'Micro French', category: 'French', alt: 'Nägel mit schmaler French-Linie und einem Gänseblümchen', focus: '50% 85%', stock: { id: 1762373349045, at: 'Unsplash' } },
+  { src: 'gallery/klassisch-lavendel', title: 'Lavendel', category: 'Klassisch', alt: 'Lavendelfarbene Nägel zu hellblauem Strick', focus: '50% 38%', stock: { id: 14753641 } },
+  { src: 'gallery/klassisch-rot', title: 'Das klassische Rot', category: 'Klassisch', alt: 'Hochglänzend rot lackierte Mandelnägel im Sonnenlicht', focus: '55% 50%', stock: { id: 17010955, by: 'Andrea Mosti' } },
   { src: 'gallery/chrome-silber', title: 'Silberner Schimmer', category: 'Chrome', alt: 'Silbern schimmernde Nägel vor hellem Pampasgras', focus: '50% 30%', stock: { id: 41062001, by: 'Casa Rio Beauty Salon' } },
-  { src: 'gallery/glitzer-sterne', title: 'Sterne und Steinchen', category: 'Glitzer', alt: 'Roséfarbene Nägel mit kleinen Sternen und Glitzersteinen', focus: '50% 62%', stock: { id: 16363470 } },
-  { src: 'gallery/french-lang', title: 'French in Extralänge', category: 'French', alt: 'Lange, eckige French-Nägel auf weißem Grund', focus: '40% 45%', stock: { id: 13038494 } },
-  { src: 'gallery/handdesign-bordeaux', title: 'Bordeaux, handgemalt', category: 'Hand-Design', alt: 'Spitze Nägel mit bordeauxroten Mustern und Silberringen', focus: '50% 66%', stock: { id: 39590827 } },
-  { src: 'gallery/handdesign-rosenquarz', title: 'Rosenquarz', category: 'Hand-Design', alt: 'Spitze Nägel mit rosafarbenem Steinmuster im Dunkeln', focus: '40% 56%', stock: { id: 35031996, by: 'Salim Da' } },
-  { src: 'gallery/glitzer-gold', title: 'Goldstaub', category: 'Glitzer', alt: 'Nägel mit feinem Goldglitzer neben goldener Dekoration', focus: '50% 30%', stock: { id: 10632142 } },
 ];

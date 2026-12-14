@@ -7,7 +7,7 @@ import { site } from '../data/site';
 <section class="insta" id="instagram" data-theme="light">
   <div class="insta__silk"><Img image={images.instaSilk} sizes="(max-width: 800px) 100vw, 45vw" /></div>
   <h2 class="insta__title" lang="en">{['Follow', 'the art', 'of LiNA'].map((w) => <span class="insta__row"><span class="insta__word">{w}</span></span>)}</h2>
-  <div class="insta__dark"><div class="nail"><Img image={images.instaDark} sizes="(max-width: 800px) 40vw, 18vw" /></div></div>
+  <div class="insta__nail"><div class="nail"><Img image={images.instaNail} sizes="(max-width: 800px) 40vw, 18vw" /></div></div>
   <div class="insta__card">
     <!-- Original-QR-Code des Kunden, unbearbeitet und mit Ruhezone -->
     <img class="insta__qr" src={url(`/images/${images.qr.src}.webp`)} width="640" height="640" alt={images.qr.alt} loading="lazy" />

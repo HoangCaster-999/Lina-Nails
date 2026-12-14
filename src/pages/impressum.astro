@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 import { images, gallery, type SiteImage } from '../data/images';
-const stock = ([...Object.values(images), ...gallery] as SiteImage[]).filter((i) => i.stock);
+const stock = ([...Object.values(images), ...gallery] as SiteImage[]).filter((i, n, all) => i.stock && all.findIndex((x) => x.stock?.id === i.stock!.id) === n);
 // VOR VERÖFFENTLICHUNG: alle <mark>-Stellen mit den Angaben der Inhaberin / des Inhabers ersetzen.
 ---
 <Base title="Impressum | LiNA nails" description="Impressum von LiNA nails, Eschweiler." noindex>
@@ -18,8 +18,8 @@ const stock = ([...Object.values(images), ...gallery] as SiteImage[]).filter((i)
     <p><mark>[Bitte ergänzen: Erklärung, ob an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilgenommen wird]</mark></p>
     <h2>Bildnachweise</h2>
     {stock.length > 0 && <>
-      <p>Die folgenden Fotos sind Symbolbilder von Pexels und zeigen keine Arbeiten oder Räume von {site.name}:</p>
-      <p class="legal__credits">{stock.map((i, n) => <>{n > 0 && ', '}<a href={`https://www.pexels.com/photo/${i.stock!.id}/`} target="_blank" rel="noopener">{i.stock!.by ?? 'Pexels'} {i.stock!.id}</a></>)}</p>
+      <p>Die folgenden Fotos sind Symbolbilder von Pexels und Unsplash und zeigen keine Arbeiten oder Räume von {site.name}:</p>
+      <p class="legal__credits">{stock.map((i, n) => <>{n > 0 && ', '}{i.stock!.at ? `Unsplash ${i.stock!.id}` : <a href={`https://www.pexels.com/photo/${i.stock!.id}/`} target="_blank" rel="noopener">{i.stock!.by ?? 'Pexels'} {i.stock!.id}</a>}</>)}</p>
     </>}
   </div>
 </Base>

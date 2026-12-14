@@ -2,7 +2,7 @@
 import Img from './Img.astro';
 import { images } from '../data/images';
 ---
-<section class="hero" id="top" data-theme="dark">
+<section class="hero" id="top" data-theme="light">
   <div class="hero__satin" aria-hidden="true"><Img image={images.satin} sizes="60vw" eager /></div>
   <p class="hero__word" aria-hidden="true">{[...'LiNA'].map((c) => <b><span>{c}</span></b>)}</p>
   <div class="hero__nail-shift"><div class="hero__nail"><div class="nail"><Img image={images.hero} sizes="(max-width: 860px) 58vw, 40vw" eager /></div></div></div>

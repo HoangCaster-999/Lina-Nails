@@ -6,7 +6,7 @@ import { nav, site, whatsappUrl } from '../data/site';
 const { home = true } = Astro.props;
 const p = home ? '' : url('/');
 ---
-<header class="header" data-on="dark">
+<header class="header" data-on="light">
   <a href={home ? '#top' : url('/')} class="header__brand" aria-label="LiNA nails, zum Seitenanfang"><Wordmark /></a>
   <nav class="header__nav" aria-label="Hauptnavigation">
     {nav.map((n) => <a href={`${p}#${n.id}`} data-section={n.id}><span class="tick" aria-hidden="true"></span>{n.label}</a>)}

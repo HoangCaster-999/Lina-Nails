@@ -25,7 +25,7 @@ The demo is set to `noindex`; remove `PUBLIC_DEMO` there if Pages ever becomes t
 | Colours, type, layout | `src/styles/global.css`, `src/styles/mobile.css` |
 
 ## Replacing the temporary photos
-Every photo except the QR code is a Pexels stock photo, marked `stock: { id }` in `images.ts`.
+Every photo except the QR code is a Pexels or Unsplash stock photo, marked `stock: { id }` in `images.ts`.
 1. Put the new JPG in `bilder-original/<folder>/` using the same filename.
 2. Run `npm run images`.
 3. In `images.ts`, update `alt`, delete `stock`, adjust `focus` if the crop needs it.

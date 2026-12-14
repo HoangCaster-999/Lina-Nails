@@ -21,7 +21,7 @@ void main(){
   vec3 R=reflect(vec3(0.,0.,-1.),n);
   float s=R.x*.75-R.y*.95+U.y*.16+shift;
   float a=.5+.5*sin(s*3.1+.6),b=.5+.5*sin(s*8.3+1.9);
-  vec3 deep=vec3(.15,.095,.035),mid=vec3(.545,.39,.17),gold=vec3(.84,.70,.425),hi=vec3(.985,.945,.83);
+  vec3 deep=vec3(.50,.335,.16),mid=vec3(.70,.515,.265),gold=vec3(.90,.755,.49),hi=vec3(.985,.945,.83);
   vec3 c=mix(deep,mid,smoothstep(.02,.45,a));
   c=mix(c,gold,smoothstep(.4,.85,a)*(.65+.35*b));
   c=mix(c,hi,pow(a*(.55+.45*b),9.)*.95);
@@ -42,6 +42,8 @@ const spline = (pts, t) => {
 export function createRibbon(canvas, reduced) {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
   if (!gl) return null;
+  // Verliert der Browser den Grafikkontext, würde die Fläche sonst deckend weiß über dem Inhalt liegen
+  canvas.addEventListener('webglcontextlost', () => (canvas.style.display = 'none'));
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));

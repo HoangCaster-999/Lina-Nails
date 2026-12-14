@@ -4,7 +4,7 @@ import { nav, site } from '../data/site';
 const { home = true } = Astro.props;
 const p = home ? '' : url('/');
 ---
-<footer class="footer" data-theme="dark">
+<footer class="footer" data-theme="light">
   <div class="footer__cols">
     <address>{site.name}<br />{site.street}<br />{site.zip} {site.city}<br /><a href={site.maps} target="_blank" rel="noopener">Route planen</a></address>
     <div>{site.hours.map((h) => <p>{h.label}<br />{h.text}</p>)}</div>

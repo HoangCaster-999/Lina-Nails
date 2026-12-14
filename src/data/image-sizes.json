@@ -1,94 +1,74 @@
 {
-  "services/auffuellen-feinarbeit": [
+  "services/pflege-nude": [
+    1600,
+    2553
+  ],
+  "hero/perlmutt-goldperlen": [
     1600,
     2400
-  ],
-  "services/modellage-french-ring": [
-    1600,
-    2400
-  ],
-  "services/nails-art-gold": [
-    1600,
-    2400
-  ],
-  "services/pedikuere-fussbad": [
-    1600,
-    2400
-  ],
-  "hero/nude-manikuere-goldperlen": [
-    1300,
-    2452
   ],
   "gallery/chrome-silber": [
     1600,
     1066
   ],
-  "gallery/french-dunkel": [
+  "gallery/french-gaensebluemchen": [
     1600,
     2400
   ],
-  "gallery/french-lang": [
+  "gallery/french-rose": [
     1600,
-    2135
+    2133
   ],
-  "gallery/glitzer-gold": [
-    1600,
-    1200
-  ],
-  "gallery/glitzer-sterne": [
+  "gallery/french-rot": [
     1600,
     2400
   ],
-  "gallery/handdesign-bordeaux": [
+  "gallery/glitzer-flieder": [
     1600,
-    2406
+    1601
   ],
-  "gallery/handdesign-rosenquarz": [
+  "gallery/handdesign-gold": [
     1600,
     2400
   ],
-  "gallery/klassisch-milchweiss": [
+  "gallery/klassisch-lavendel": [
     1600,
-    2844
+    2133
   ],
-  "gallery/klassisch-rose": [
+  "gallery/klassisch-rot-lang": [
     1600,
-    2134
+    2000
   ],
   "gallery/klassisch-rot": [
     1600,
     2000
   ],
-  "decorative/schwarzer-satin": [
+  "gallery/ombre-blueten": [
+    1600,
+    2842
+  ],
+  "decorative/heller-satin": [
     2000,
-    1125
+    1333
   ],
-  "beauty/glitzer-licht-schatten": [
+  "beauty/chrome-auf-satin": [
     2200,
-    3300
+    2672
   ],
-  "beauty/goldring-weisse-naegel": [
+  "beauty/gel-pinsel": [
+    1600,
+    2844
+  ],
+  "beauty/line-art-satin": [
+    1600,
+    2133
+  ],
+  "beauty/pastell-portrait": [
     1600,
     2400
   ],
-  "beauty/haende-goldschmuck": [
-    1600,
-    1067
-  ],
-  "beauty/hand-auf-seide": [
+  "beauty/rosa-fingerspitzen": [
     1600,
     2400
-  ],
-  "beauty/hand-im-dunkeln": [
-    1600,
-    2400
-  ],
-  "beauty/manikuere-lackieren": [
-    1600,
-    2000
-  ],
-  "beauty/portrait-mandelnaegel": [
-    1600,
-    2722
   ]
 }

@@ -5,9 +5,10 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const IN = 'bilder-original', OUT = 'public/images', sizes = {};
-const LARGE = { 'decorative/schwarzer-satin': 2000, 'beauty/glitzer-licht-schatten': 2200, 'hero/nude-manikuere-goldperlen': 1300 };
-
-const QUALITY = { 'hero/nude-manikuere-goldperlen': 72, 'gallery/glitzer-gold': 70, 'gallery/handdesign-bordeaux': 70, 'beauty/portrait-mandelnaegel': 70 };
+const LARGE = { 'decorative/heller-satin': 2000, 'beauty/chrome-auf-satin': 2200 };
+const QUALITY = { 'gallery/handdesign-gold': 60, 'gallery/ombre-blueten': 62, 'hero/perlmutt-goldperlen': 74, 'beauty/pastell-portrait': 72 };
+// Leichte Aufhellung, damit alle Fotos zum hellen Auftritt passen: [Helligkeit, Sättigung]
+const TONE = { 'hero/perlmutt-goldperlen': [1.1, 1.08], 'beauty/chrome-auf-satin': [1.32, 1.05], 'gallery/french-rose': [1.1, 1.08], 'services/pflege-nude': [1.06, 1], 'gallery/french-gaensebluemchen': [1.06, 1.1] };
 
 for (const entry of await readdir(IN, { recursive: true, withFileTypes: true })) {
   if (!entry.isFile() || !/\.(jpe?g|png|webp)$/i.test(entry.name)) continue;
@@ -16,9 +17,11 @@ for (const entry of await readdir(IN, { recursive: true, withFileTypes: true }))
   const dest = path.join(OUT, key);
   await mkdir(path.dirname(dest), { recursive: true });
   if (key.startsWith('branding/')) { await sharp(file).webp({ lossless: true }).toFile(dest + '.webp'); continue; }
-  const big = await sharp(file).rotate().resize({ width: LARGE[key] ?? 1600, withoutEnlargement: true }).webp({ quality: QUALITY[key] ?? 80 }).toFile(dest + '.webp');
-  await sharp(file).rotate().resize({ width: 800, withoutEnlargement: true }).webp({ quality: QUALITY[key] ?? 76 }).toFile(dest + '-800.webp');
-  if (big.width > 1200) await sharp(file).rotate().resize({ width: 1200 }).webp({ quality: QUALITY[key] ?? 76 }).toFile(dest + '-1200.webp');
+  const [brightness, saturation] = TONE[key] ?? [1, 1];
+  const open = () => sharp(file).rotate().modulate({ brightness, saturation });
+  const big = await open().resize({ width: LARGE[key] ?? 1600, withoutEnlargement: true }).webp({ quality: QUALITY[key] ?? 80 }).toFile(dest + '.webp');
+  await open().resize({ width: 800, withoutEnlargement: true }).webp({ quality: QUALITY[key] ?? 76 }).toFile(dest + '-800.webp');
+  if (big.width > 1200) await open().resize({ width: 1200 }).webp({ quality: QUALITY[key] ?? 76 }).toFile(dest + '-1200.webp');
   sizes[key] = [big.width, big.height];
   console.log(key, big.width + '×' + big.height, Math.round(big.size / 1024) + ' kB');
 }

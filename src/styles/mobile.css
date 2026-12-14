@@ -9,10 +9,10 @@
   /* Hero */
   .hero { height: auto; min-height: 100svh; max-height: none; padding: 0 var(--edge) 34px; overflow: clip; }
   .hero__word { top: 62px; left: calc(var(--edge) - 4px); font-size: min(62vw, 42svh); }
-  .hero__nail-shift { right: -15vw; top: 25svh; height: 50svh; }
+  .hero__nail-shift { right: -11vw; top: 21svh; height: 45svh; }
   .hero__script { right: auto; left: 8vw; top: calc(62px + min(62vw, 42svh) * .74); font-size: min(31vw, 20svh); }
   .hero__ribbon { height: 100%; }
-  .hero__satin::after { background: linear-gradient(0deg, #090909 22%, #09090900 70%), linear-gradient(90deg, #090909cc, #09090933); }
+  .hero__satin::after { background: linear-gradient(0deg, var(--ivory) 22%, #fffaf600 70%); }
   .hero__bottom { position: relative; left: auto; bottom: auto; width: auto; padding-top: 63svh; }
   .hero__claim { font-size: min(15.4vw, 72px); }
   .hero__claim .line { display: block; }
@@ -86,6 +86,7 @@
   .lightbox__img { max-height: calc(100dvh - 160px); }
 
   /* Small details */
+  .details__media::after { background: linear-gradient(0deg, #7d3543cc, #7d354399 50%, #6b2a3800 78%); }
   .details__big { display: block; font-size: 41vw; bottom: 166px; left: calc(var(--edge) - 4px); line-height: .76; }
   .details__big b { display: block; padding-bottom: .16em; }
   .details__small { width: auto; right: auto; left: var(--edge); top: auto; bottom: calc(166px + 73vw); font-size: 18px; }
@@ -97,14 +98,14 @@
   .insta__title { position: relative; font-size: 25.5vw; line-height: .84; padding: 0 var(--edge); margin-top: -15vw; }
   .insta__row:nth-child(2) { padding-left: .34em; }
   .insta__row:nth-child(3) { padding-left: 0; }
-  .insta__dark { display: none; }
+  .insta__nail { display: none; }
   .insta__card { display: grid; grid-template-columns: 1fr; gap: 28px; padding: 0 var(--edge); margin-top: 30px; }
   .insta__qr { width: 220px; order: 2; }
 
   /* Termin */
   .booking { display: block; padding-bottom: 72px; }
   .booking__photo { height: 118vw; }
-  .booking__photo::after { background: linear-gradient(0deg, #090909, #09090900 45%); }
+  .booking__photo::after { background: linear-gradient(0deg, var(--petal), #fbdde000 40%); }
   .booking__title { font-size: 25.5vw; margin: -24vw 0 0; padding: 0 var(--edge); }
   .booking__title span { padding-left: 0; }
   .booking__main { padding: 30px var(--edge) 0; }
@@ -131,7 +132,7 @@
   .footer__legal span { width: 100%; }
 
   /* Schwebender WhatsApp-Knopf */
-  .sticky-wa { position: fixed; z-index: 40; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 9px; height: 52px; padding: 0 30px 0 18px; background: var(--black); color: var(--champagne); border: 1px solid var(--gold); border-radius: 5px 52px 52px 5px / 5px 26px 26px 5px; font-weight: 600; transform: translateY(140%); visibility: hidden; transition: transform .6s var(--out), visibility .6s; }
+  .sticky-wa { position: fixed; z-index: 40; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 9px; height: 52px; padding: 0 30px 0 18px; background: var(--ink); color: var(--ivory); border-radius: 5px 52px 52px 5px / 5px 26px 26px 5px; font-weight: 600; transform: translateY(140%); visibility: hidden; transition: transform .6s var(--out), visibility .6s; }
   .sticky-wa.is-on { transform: none; visibility: visible; }
 
   .legal { margin-left: 0; }
