@@ -3,6 +3,10 @@
     1170,
     1172
   ],
+  "gallery/chrome-french": [
+    1600,
+    2844
+  ],
   "gallery/chrome-steine": [
     1200,
     1600
@@ -11,13 +15,25 @@
     1085,
     1331
   ],
+  "gallery/french-aquarell": [
+    1600,
+    900
+  ],
   "gallery/french-gold-stiletto": [
     1170,
     1569
   ],
+  "gallery/french-goldglitter": [
+    1600,
+    2844
+  ],
   "gallery/gold-chrome": [
     1440,
     1236
+  ],
+  "gallery/herzen": [
+    1600,
+    2000
   ],
   "gallery/kirschbluete-french": [
     1440,
@@ -30,6 +46,14 @@
   "gallery/nude-perlen": [
     735,
     919
+  ],
+  "gallery/ombre-eisblau": [
+    1600,
+    2844
+  ],
+  "gallery/ombre-pink-mint": [
+    1600,
+    2133
   ],
   "gallery/orange-french": [
     1320,
@@ -46,6 +70,10 @@
   "gallery/perlen-milchweiss": [
     1024,
     1536
+  ],
+  "gallery/pink-french": [
+    1600,
+    900
   ],
   "gallery/strass-square": [
     1440,
