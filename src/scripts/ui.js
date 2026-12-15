@@ -91,13 +91,21 @@ const pieces = $$('.piece'), filters = $$('.filter');
 if (pieces.length) {
   const visible = () => pieces.filter((p) => !p.hidden);
   const layout = () => visible().forEach((p, i) => (p.dataset.slot = i % 5));
+  const more = $('.wall-more');
+  let all = !more, current = '';
   const apply = (cat) => {
-    pieces.forEach((p) => (p.hidden = cat !== '' && p.dataset.category !== cat));
+    current = cat;
+    pieces.forEach((p) => (p.hidden = (cat !== '' && p.dataset.category !== cat) || (cat === '' && !all && 'more' in p.dataset)));
+    if (more) more.hidden = all || cat !== '';
     filters.forEach((f) => f.setAttribute('aria-pressed', f.dataset.filter === cat));
     $('.wall').classList.toggle('is-filtered', cat !== '');
     layout();
     $('.filter-status').textContent = `${visible().length} Bilder`;
   };
+  if (more) {
+    apply('');
+    more.addEventListener('click', () => { const first = pieces.find((p) => p.hidden); all = true; apply(current); $('button', first)?.focus({ preventScroll: true }); });
+  }
   filters.forEach((f) => f.addEventListener('click', () => {
     const run = () => apply(f.dataset.filter);
     if (document.startViewTransition && !reduced) {

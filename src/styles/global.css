@@ -184,6 +184,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 300; line-height: .88; le
 .filter[aria-pressed=true]::after, .filter:hover::after { transform: none; }
 .wall { display: grid; grid-template-columns: repeat(24, 1fr); row-gap: 5.5vw; align-items: start; }
 .piece[hidden] { display: none; }
+.wall-more { display: flex; margin: 6vw auto 0; }
+.wall-more[hidden] { display: none; }
+.wall-more span { font-weight: 400; opacity: .7; }
 .piece button { display: block; width: 100%; }
 .piece__frame { display: block; overflow: hidden; background: var(--petal); }
 .piece img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--out); }

@@ -1,8 +1,8 @@
 ---
 import Img from './Img.astro';
-import { gallery, galleryCategories } from '../data/images';
+import { gallery, galleryCategories, galleryInitial } from '../data/images';
 const used = galleryCategories.filter((c) => gallery.some((g) => g.category === c));
-const hasStock = gallery.some((g) => g.stock);
+const hasStock = gallery.some((g) => g.stock || g.inspo);
 ---
 <section class="gallery" id="nail-art" data-theme="light">
   <div class="gallery__head">
@@ -19,7 +19,7 @@ const hasStock = gallery.some((g) => g.stock);
   </div>
   <ul class="wall">
     {gallery.map((g, i) => (
-      <li class="piece" data-category={g.category} data-title={g.title} data-slot={i % 5}>
+      <li class="piece" data-category={g.category} data-title={g.title} data-slot={i % 5} data-more={i >= galleryInitial ? '' : undefined}>
         <button type="button" aria-label={`${g.title} groß ansehen`}>
           <span class="piece__frame"><Img image={g} sizes="(max-width: 800px) 92vw, 48vw" /></span>
           <span class="piece__label"><b>{g.title}</b><i>{g.category}</i></span>
@@ -27,6 +27,7 @@ const hasStock = gallery.some((g) => g.stock);
       </li>
     ))}
   </ul>
+  {gallery.length > galleryInitial && <button type="button" class="wall-more btn" hidden>Mehr Designs zeigen <span>({gallery.length - galleryInitial})</span></button>}
 </section>
 
 <dialog class="lightbox" id="lightbox" aria-label="Bildansicht">

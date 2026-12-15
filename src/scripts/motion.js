@@ -49,7 +49,7 @@ function studio() {
 
 function details() {
   const stage = $('.details__stage'), media = $('.details__media'), img = $('img', media);
-  const FX = 0.492, FY = 0.585; // Position des Rosé-Chrome-Nagels im Foto (0–1); bei neuem Foto anpassen
+  const FX = 0.33, FY = 0.53; // Position des Nagels mit goldenem Seestern im Foto (0–1); bei neuem Foto anpassen
   const st = { p: 0 };
   const paint = () => {
     media.style.setProperty('--shade', Math.max(0, (st.p - 0.55) / 0.45)); // Abdunklung erst, wenn der Text kommt

@@ -26,13 +26,16 @@ The demo is set to `noindex`; remove `PUBLIC_DEMO` there if Pages ever becomes t
 | Rounded shapes of photos and sections | `src/styles/soft.css` |
 
 ## Replacing the temporary photos
-Every photo except the QR code is a Pexels or Unsplash stock photo, marked `stock: { id }` in `images.ts`.
-1. Put the new JPG in `bilder-original/<folder>/` using the same filename.
+The nail photos are temporary inspiration images (`inspo: true` in `images.ts`), not LiNA nails' own work;
+the satin background is a Pexels stock photo (`stock`). While any gallery photo has `inspo` or `stock`,
+the gallery shows the "Symbolbilder" notice.
+1. Put the new JPG/WebP in `bilder-original/<folder>/` using the same filename.
 2. Run `npm run images`.
-3. In `images.ts`, update `alt`, delete `stock`, adjust `focus` if the crop needs it.
+3. In `images.ts`, update `alt`, delete `inspo`/`stock`, adjust `focus` if the crop needs it.
 
-When no gallery photo is marked `stock`, the "Symbolbilder" notice disappears by itself. Gallery filters
-appear automatically per category used; Babyboomer and Ombre are prepared and need a photo.
+The first `galleryInitial` gallery photos show at once, the rest behind "Mehr Designs zeigen".
+Christmas designs (category Weihnachten) sit at the top, and the booking and location photos are Christmas
+designs too: after the holidays move them down or swap them.
 If the "Big impact" photo changes, adjust `FX`/`FY` in `src/scripts/motion.js` (position of the nail the zoom starts on).
 
 ## Before launch
