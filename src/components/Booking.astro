@@ -8,20 +8,23 @@ const cfg = JSON.stringify({ whatsapp: site.whatsapp, ...site.message });
 <section class="booking" id="kontakt" data-theme="light">
   <div class="booking__photo"><Img image={images.booking} sizes="(max-width: 800px) 100vw, 45vw" /></div>
   <canvas class="booking__ribbon" data-ribbon="booking" aria-hidden="true"></canvas>
-  <h2 class="booking__title">Termin <span>anfragen</span></h2>
+  <h2 class="booking__title">Termin <span>buchen</span></h2>
   <div class="booking__main">
-    <p class="booking__lead">Ihre Nachricht ist schon geschrieben. Ergänzen Sie in WhatsApp einfach Ihren Wunschtag.</p>
+    <p class="booking__lead">Wählen Sie Ihre Leistung und Ihren Wunschtermin direkt online, auch außerhalb unserer Öffnungszeiten.</p>
+    <a class="btn booking__online" href={site.booking} target="_blank" rel="noopener">Jetzt online buchen</a>
     <div class="composer">
+      <h3 class="composer__title">Oder per WhatsApp anfragen</h3>
+      <p class="composer__intro">Ihre Nachricht ist schon geschrieben. Ergänzen Sie einfach Ihren Wunschtag.</p>
       <p class="composer__text" id="message-text">{defaultMessage}</p>
       <div class="composer__chips"></div>
       <p class="composer__hint">Wunschleistung schon gefunden? <a href="#preise">In der Preisliste vormerken</a></p>
-      <a class="btn composer__send" href={whatsappUrl} data-wa target="_blank" rel="noopener"><WhatsAppIcon />Per WhatsApp senden</a>
+      <a class="btn btn--dark composer__send" href={whatsappUrl} data-wa target="_blank" rel="noopener"><WhatsAppIcon />Per WhatsApp senden</a>
     </div>
-    <p class="booking__fine">Dies ist eine Anfrage. Ihr Termin steht, sobald LiNA nails ihn bestätigt.</p>
+    <p class="booking__fine">WhatsApp-Nachrichten sind Anfragen: Ihr Termin steht, sobald LiNA nails ihn bestätigt.</p>
     <div class="booking__direct">
       <p>Lieber persönlich?</p>
-      {site.phones.map((p) => <a class="booking__tel" href={`tel:${p.tel}`}>{p.label}</a>)}
-      <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+      {site.phones.map((p) => <a class="booking__tel" href={`tel:${p.tel}`} target="_blank" rel="noopener">{p.label}</a>)}
+      <a class="link" href={`mailto:${site.email}`} target="_blank" rel="noopener">{site.email}</a>
     </div>
   </div>
   <script type="application/json" id="wa-config" is:inline set:html={cfg} />

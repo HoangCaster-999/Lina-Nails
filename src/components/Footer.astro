@@ -9,7 +9,7 @@ const p = home ? '' : url('/');
   <div class="footer__cols">
     <address>{site.name}<br />{site.street}<br />{site.zip} {site.city}<br /><a href={site.maps} target="_blank" rel="noopener">Route planen</a></address>
     <div>{site.hours.map((h) => <p>{h.label}<br />{h.text}</p>)}</div>
-    <div>{site.phones.map((t) => <a href={`tel:${t.tel}`}>{t.label}</a>)}<a href={`mailto:${site.email}`}>{site.email}</a><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></div>
+    <div><a href={site.booking} target="_blank" rel="noopener">Termin online buchen</a>{site.phones.map((t) => <a href={`tel:${t.tel}`} target="_blank" rel="noopener">{t.label}</a>)}<a href={`mailto:${site.email}`} target="_blank" rel="noopener">{site.email}</a><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></div>
     <nav aria-label="Fußnavigation">{nav.map((n) => <a href={`${p}#${n.id}`}>{n.label}</a>)}</nav>
   </div>
   <div class="footer__legal"><span>Copyright © 2026 Hoangcaster</span><a href={url('/impressum/')}>Impressum</a><a href={url('/datenschutz/')}>Datenschutz</a></div>

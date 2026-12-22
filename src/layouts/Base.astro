@@ -9,9 +9,8 @@ import '../styles/mobile.css';
 import '../styles/soft.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { url } from '../data/url';
-import { site, whatsappUrl } from '../data/site';
+import { site } from '../data/site';
 interface Props { title: string; description: string; home?: boolean; noindex?: boolean }
 const { title, description, home = false, noindex = false } = Astro.props;
 const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : undefined);
@@ -22,6 +21,7 @@ const schema = {
   telephone: site.phones.map((p) => p.tel), email: site.email,
   address: { '@type': 'PostalAddress', streetAddress: site.street, postalCode: site.zip, addressLocality: site.city, addressCountry: 'DE' },
   hasMap: site.maps, sameAs: [site.instagram], currenciesAccepted: 'EUR',
+  potentialAction: { '@type': 'ReserveAction', target: site.booking },
   openingHoursSpecification: site.hours.filter((h) => h.open !== null).map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days.map((d) => days[d]), opens: two(h.open!), closes: two(h.close!) })),
 };
 ---
@@ -51,7 +51,7 @@ const schema = {
     <Header home={home} />
     <main id="inhalt"><slot /></main>
     <Footer home={home} />
-    {home && <a class="sticky-wa" href={whatsappUrl} data-wa target="_blank" rel="noopener"><WhatsAppIcon />Termin per WhatsApp</a>}
+    {home && <a class="sticky-book" href={site.booking} target="_blank" rel="noopener">Termin online buchen</a>}
     <script>
       import '../scripts/ui.js';
       import '../scripts/motion.js';

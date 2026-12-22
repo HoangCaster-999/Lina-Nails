@@ -11,7 +11,7 @@ const stock = ([...Object.values(images), ...gallery] as SiteImage[]).filter((i,
     <h2>Angaben gemäß § 5 DDG</h2>
     <p>{site.name}<br /><mark>[Bitte ergänzen: Vor- und Nachname der Inhaberin / des Inhabers, ggf. Rechtsform]</mark><br />{site.street}<br />{site.zip} {site.city}<br />Deutschland</p>
     <h2>Kontakt</h2>
-    <p>Telefon: {site.phones.map((p, i) => <>{i > 0 && ', '}<a href={`tel:${p.tel}`}>{p.label}</a></>)}<br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    <p>Telefon: {site.phones.map((p, i) => <>{i > 0 && ', '}<a href={`tel:${p.tel}`} target="_blank" rel="noopener">{p.label}</a></>)}<br />E-Mail: <a href={`mailto:${site.email}`} target="_blank" rel="noopener">{site.email}</a></p>
     <h2>Umsatzsteuer</h2>
     <p><mark>[Falls vorhanden ergänzen: Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG]</mark></p>
     <h2>Verbraucherstreitbeilegung</h2>

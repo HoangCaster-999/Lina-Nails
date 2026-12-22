@@ -139,8 +139,8 @@ if (pieces.length) {
 const today = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Europe/Berlin' }).format(new Date()));
 $$('.hours__row').forEach((r) => r.classList.toggle('is-today', r.dataset.days.split(',').includes(String(today))));
 
-/* ================= WhatsApp-Leiste (mobil) ================= */
-const sticky = $('.sticky-wa');
+/* ================= Buchungs-Schaltfläche (mobil) ================= */
+const sticky = $('.sticky-book');
 if (sticky) {
   const hide = new Set();
   const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? hide.add(e.target) : hide.delete(e.target))); sticky.classList.toggle('is-on', hide.size === 0); });

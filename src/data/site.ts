@@ -11,6 +11,8 @@ export const site = {
   ],
   // 015560429999 → führende 0 entfällt, Landesvorwahl 49 → 4915560429999
   whatsapp: '4915560429999',
+  // Online-Buchung (Setmore) – alle „Termin buchen“-Schaltflächen führen hierher
+  booking: 'https://linanails.setmore.com',
   instagram: 'https://www.instagram.com/linanails_eschweiler/',
   instagramName: '@LINANAILS_ESCHWEILER',
   maps: 'https://maps.app.goo.gl/jVwVZbUBRujc3BVs5',

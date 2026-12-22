@@ -20,7 +20,7 @@ The demo is set to `noindex`; remove `PUBLIC_DEMO` there if Pages ever becomes t
 | What | File |
 |---|---|
 | Prices and services | `src/data/prices.ts` |
-| Phone, hours, address, WhatsApp text | `src/data/site.ts` (the Datenschutz/Impressum pages use it too) |
+| Phone, hours, address, booking link (Setmore), WhatsApp text | `src/data/site.ts` (the Datenschutz/Impressum pages use it too) |
 | Photos, alt texts, crops, gallery categories | `src/data/images.ts` |
 | Colours, type, layout | `src/styles/global.css`, `src/styles/mobile.css` |
 | Rounded shapes of photos and sections | `src/styles/soft.css` |

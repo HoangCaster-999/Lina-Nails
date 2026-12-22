@@ -11,7 +11,7 @@ const p = home ? '' : url('/');
   <nav class="header__nav" aria-label="Hauptnavigation">
     {nav.map((n) => <a href={`${p}#${n.id}`} data-section={n.id}><span class="tick" aria-hidden="true"></span>{n.label}</a>)}
   </nav>
-  <a class="header__cta" href={`${p}#kontakt`}>Termin</a>
+  <a class="header__cta" href={site.booking} target="_blank" rel="noopener">Termin buchen</a>
   <button class="header__burger" type="button" aria-haspopup="dialog" aria-controls="menu">Menü</button>
 </header>
 
@@ -21,7 +21,8 @@ const p = home ? '' : url('/');
     {nav.map((n, i) => <a href={`${p}#${n.id}`} data-section={n.id} style={`--i:${i}`}><span>{n.label}</span></a>)}
   </nav>
   <div class="menu__foot">
+    <a class="btn menu__book" href={site.booking} target="_blank" rel="noopener">Termin online buchen</a>
     <a href={whatsappUrl} data-wa target="_blank" rel="noopener"><WhatsAppIcon /> WhatsApp</a>
-    <a href={`tel:${site.phones[0].tel}`}>{site.phones[0].label}</a>
+    <a href={`tel:${site.phones[0].tel}`} target="_blank" rel="noopener">{site.phones[0].label}</a>
   </div>
 </dialog>
